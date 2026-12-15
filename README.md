@@ -1,141 +1,404 @@
-# Cardnuv — cartões digitais acessíveis
 
-> Pequenos gestos, grandes memórias. | v2.0.0 — refinamento
+# ☁️ Cardnuv — Cartões Digitais Acessíveis
 
-Aplicação web para criar e compartilhar cartões comemorativos personalizados. Evolução do projeto [Digital Birthday Card](https://mariaedu-dev.github.io/digital-birthday-card/), inicialmente desenvolvido como exercício de HTML, CSS e JavaScript com inspiração em um tutorial do YouTube. A nova versão preserva o conceito de envelope e confetes, agora com uma arquitetura de componentes em React.
+> Pequenos gestos, grandes memórias.
 
-## Problema e solução
+![Version](https://img.shields.io/badge/version-2.0.0-6848CF)
+![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![PWA](https://img.shields.io/badge/PWA-5A0FC8?logo=pwa&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?logo=githubactions&logoColor=white)
+![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222222?logo=githubpages&logoColor=white)
 
-Criar uma mensagem comemorativa digital costuma exigir aplicativos de edição, conhecimentos de design ou cadastro. O Cardnuv propõe uma alternativa simples: escolher uma ocasião, escrever uma mensagem, selecionar uma ilustração ou foto e baixar um PNG ou gerar um link para enviar à pessoa homenageada.
+**[🌐 Acessar aplicação](https://mariaedu-dev.github.io/Cardnuv/)** · [Código-fonte](https://github.com/Mariaedu-dev/Cardnuv) · [Histórico de versões](https://github.com/Mariaedu-dev/Cardnuv/tags)
 
-## Funcionalidades
+---
 
-- Editor para aniversários, agradecimentos, conquistas e mensagens de carinho.
-- Prévia reativa, quatro paletas, envelope interativo e confetes.
-- Oito ilustrações vetoriais locais, com sugestões por ocasião. Sem dependência de galeria externa.
-- Upload de fotos JPG, PNG ou WebP (até 12 MB), redimensionamento proporcional no navegador e exportação do cartão completo como PNG de 1080 px de largura. Download direto em uma única ação.
-- Painel lateral de acessibilidade: ampliação de texto de 100% a 200%, tema claro/escuro, alto contraste e redução de movimento.
-- Controles nativos, foco visível, rótulos de formulário, mensagens de status, atalho para o conteúdo e respeito a `prefers-reduced-motion`.
-- Persistência local de rascunho e preferências; compartilhamento por URL sem backend ou cadastro.
-- PWA instalável com manifesto, ícones e cache versionado do app para uso offline após o primeiro acesso online.
-- VLibras oficial (tradução automática, depende de conexão) e fundo decorativo com estrelas, desativado no alto contraste ou redução de movimento.
-- Layout responsivo com CSS Grid e Flexbox, testes de lógica e workflow de publicação.
+## 📖 Sobre o projeto
 
-## Stack
+O **Cardnuv** é uma aplicação web responsiva voltada à criação, personalização e compartilhamento de cartões digitais comemorativos, sem exigir cadastro ou conhecimentos de design.
 
-React, JavaScript ES Modules, JSX, Vite, CSS, Canvas API, File API, PWA, Service Worker, Web App Manifest, VLibras, LocalStorage, Node.js Test Runner, Git, GitHub Actions e GitHub Pages (publicação configurada, ainda não realizada nesta versão).
+O projeto surgiu a partir do **Digital Birthday Card**, desenvolvido inicialmente com HTML, CSS e JavaScript, com inspiração em um tutorial do YouTube.
 
-## Executar localmente
+Na versão 2.0, a aplicação foi reconstruída utilizando React, adotando uma arquitetura baseada em componentes reutilizáveis e incorporando recursos de acessibilidade, personalização, persistência local e Progressive Web App (PWA).
 
-Requisitos: Node.js 22.12+ (ou 20.19+ conforme Vite), npm e Git. Abra a pasta que contém `package.json` no VS Code:
+A nova versão preserva o conceito original de envelope interativo e confetes, proporcionando uma experiência mais completa, inclusiva e moderna.
 
-```bash
-npm install
-npm run dev
-```
+## 🎯 Problema e solução
 
-Abra o endereço que o terminal exibir (normalmente `http://localhost:5173`). Para interromper: `Ctrl+C`.
+A criação de cartões digitais personalizados pode exigir ferramentas de edição, conhecimentos de design ou a instalação de aplicativos específicos.
 
-```bash
-npm test          # testes unitários, sem dependência de rede
-npm run build     # gera dist/
-npm run preview   # verifica a compilação localmente
-```
+O Cardnuv propõe uma alternativa simples e acessível, permitindo que qualquer pessoa crie uma mensagem personalizada em poucos passos:
 
-Após `npm install`, inclua `package-lock.json` no Git. Para instalações reproduzíveis, troque `npm install --no-audit --no-fund` por `npm ci` no workflow depois de versionar o lockfile.
+1. Escolher uma ocasião.
+2. Personalizar a mensagem.
+3. Selecionar uma ilustração ou adicionar uma foto.
+4. Escolher uma paleta de cores.
+5. Baixar o cartão ou gerar um link para compartilhamento.
 
-## Instalação como PWA
+## ✨ Funcionalidades
 
-Para testar no Windows/PowerShell sem modificar a política de segurança:
+### Personalização de cartões
 
-```powershell
-npm.cmd install
-npm.cmd test
-npm.cmd run build
-npm.cmd run preview
-```
+- Cartões para aniversários, agradecimentos, conquistas e mensagens de carinho.
+- Editor de mensagens personalizadas.
+- Prévia em tempo real.
+- Quatro paletas de cores.
+- Galeria com oito ilustrações vetoriais (SVG).
+- Sugestões de ilustrações por ocasião.
+- Upload de fotos personalizadas.
+- Ajuste proporcional das imagens.
+- Envelope interativo com animação de abertura.
+- Efeito comemorativo de confetes.
+- Estrelas animadas no fundo da aplicação.
 
-Abra o endereço local exibido (normalmente `http://localhost:4173`). O botão Instalar app aciona o prompt nativo quando o navegador o disponibiliza; caso contrário, apresenta instruções para instalação pelo menu. O service worker é gerado em `dist/sw.js` apenas no build de produção. Aguarde sua ativação antes de testar o modo offline. O editor, as ilustrações locais, a foto local e a exportação de PNG são projetados para funcionar a partir do cache; o VLibras precisa de internet. Para atualizar um PWA já instalado, feche todas as abas/janelas do app e abra novamente. Se necessário, inspecione Application > Service Workers no DevTools.
+### Exportação e compartilhamento
 
-## Estrutura
+- Download direto do cartão em formato PNG.
+- Exportação com resolução de 1080 px de largura e altura dinâmica.
+- Geração de links clicáveis para compartilhamento.
+- Suporte a computadores, tablets e dispositivos móveis.
+- Compartilhamento sem necessidade de cadastro ou backend.
+
+### Acessibilidade digital
+
+- Painel lateral de acessibilidade.
+- Ampliação de texto de 100% a 200%.
+- Tema claro e escuro.
+- Modo de alto contraste.
+- Redução de movimentos e animações.
+- Integração com VLibras.
+- Navegação por teclado e foco visível.
+- Rótulos de formulário e mensagens de status.
+- Atalho para o conteúdo principal.
+- Respeito à configuração `prefers-reduced-motion` do sistema.
+- Persistência das preferências de acessibilidade.
+
+### Progressive Web App (PWA)
+
+- Instalação em dispositivos móveis e computadores compatíveis.
+- Botão de instalação integrado à interface.
+- Web App Manifest.
+- Service Worker com cache versionado.
+- Suporte ao funcionamento offline após o primeiro acesso online e a ativação do cache.
+- Galeria de ilustrações locais independente de APIs externas.
+
+---
+
+## 🛠️ Tecnologias utilizadas
+
+| Categoria | Tecnologias |
+| --- | --- |
+| Front-end | React, JavaScript ES6+, JSX, HTML5 e CSS3 |
+| Design e responsividade | CSS Grid, Flexbox e SVG |
+| Ambiente de desenvolvimento | Node.js, npm e Vite |
+| Processamento de imagens | Canvas API e File API |
+| Persistência de dados | LocalStorage |
+| Progressive Web App | Service Worker e Web App Manifest |
+| Acessibilidade | VLibras e recursos nativos da Web |
+| Testes automatizados | Node.js Test Runner |
+| Controle de versão | Git e GitHub |
+| CI/CD | GitHub Actions |
+| Deploy | GitHub Pages |
+| IDE | Visual Studio Code |
+
+## 🏗️ Arquitetura do projeto
+
+A aplicação utiliza uma arquitetura baseada em componentes reutilizáveis, hooks personalizados e funções utilitárias, promovendo a separação de responsabilidades, organização e facilidade de manutenção.
 
 ```text
-cardnuv/
-├── .github/workflows/deploy.yml  # teste, build e deploy automatizados
-├── public/                      # arquivos estáticos
-│   ├── illustrations/          # oito SVGs criados para esta revisão
+Cardnuv/
+├── .github/
+│   └── workflows/
+│       └── deploy.yml
+├── public/
+│   ├── illustrations/
+│   ├── icons/
 │   ├── favicon.svg
-│   ├── manifest.webmanifest
-│   └── icons/
+│   └── manifest.webmanifest
 ├── src/
 │   ├── components/
 │   │   ├── AccessibilityPanel.jsx
 │   │   ├── CardEditor.jsx
 │   │   ├── CardPreview.jsx
+│   │   ├── ExportButton.jsx
 │   │   ├── Icons.jsx
 │   │   ├── ImageGallery.jsx
-│   │   ├── ExportButton.jsx
 │   │   ├── InstallButton.jsx
 │   │   └── StarBackground.jsx
-│   ├── hooks/                   # useLocalStorage e useInstallPrompt
-│   ├── utils/                   # card, illustrations, photo, exportCard e download
+│   ├── hooks/
+│   ├── utils/
 │   ├── App.jsx
 │   ├── main.jsx
 │   └── styles.css
-├── scripts/pwa.js               # gera sw.js após o build
+├── scripts/
+│   └── pwa.js
 ├── tests/
+├── .gitignore
+├── GUIA-REACT.md
 ├── index.html
 ├── package.json
+├── package-lock.json
 ├── vite.config.js
-└── GUIA-REACT.md
+└── README.md
 ```
 
-## Publicação no GitHub Pages
+### Responsabilidades
 
-1. Faça um backup ou crie uma branch de migração no repositório original. Se preferir, crie um novo repositório público vazio `cardnuv` no GitHub, sem README inicial.
-2. Se criar um novo repositório, execute na raiz do projeto:
+| Diretório | Responsabilidade |
+| --- | --- |
+| `components/` | Componentes reutilizáveis da interface. |
+| `hooks/` | Gerenciamento de comportamentos e estados reutilizáveis. |
+| `utils/` | Validação, processamento de imagens e exportação. |
+| `public/` | Ilustrações, ícones e arquivos estáticos. |
+| `scripts/` | Geração do Service Worker durante o build. |
+| `tests/` | Testes automatizados. |
+| `.github/workflows/` | Automação de testes, build e deploy. |
+
+## ⚙️ Executando localmente
+
+### Pré-requisitos
+
+- Node.js 20.19+ na linha 20, ou 22.12+.
+- npm.
+- Git.
+
+### Instalação
+
+Clone o repositório:
 
 ```bash
- git init -b main
- git add .
- git commit -m "feat: rebuild digital cards with React and accessibility"
- git remote add origin https://github.com/SEU-USUARIO/cardnuv.git
- git push -u origin main
+git clone https://github.com/Mariaedu-dev/Cardnuv.git
 ```
 
-3. Em **Settings > Pages > Build and deployment > Source**, escolha **GitHub Actions**. Se a primeira execução falhar antes dessa configuração, abra **Actions**, selecione o workflow e execute novamente (Run workflow).
-4. Aguarde a execução de testes, build e deploy no GitHub. O endereço será mostrado no ambiente `github-pages`; use o link real no README e no LinkedIn. A opção `base: './'` do Vite é compatível com publicação no caminho do repositório.
-5. Teste o link publicado antes de divulgá-lo. Links criados em `localhost` só funcionam no computador local.
+Acesse o diretório:
 
-## Ilustrações e privacidade
+```bash
+cd Cardnuv
+```
 
-A galeria utiliza oito SVGs locais, sem requisições de imagens externas. Links antigos com imagens remotas continuam exibindo a mensagem, mas sem a imagem externa.
+Instale as dependências:
 
-O compartilhamento usa o fragmento da URL (`#card=...`), contendo os dados do cartão em JSON codificado. Não há conta, servidor de cartões, criptografia ou controle de acesso. Qualquer pessoa com o link consegue ler a mensagem; evite dados sensíveis. Rascunho e preferências são armazenados no navegador quando LocalStorage está disponível. Para apagar o rascunho, use Recomeçar; para remover todas as preferências armazenadas, limpe os dados do site no navegador.
+```bash
+npm ci
+```
 
-As ilustrações foram criadas para esta revisão. O projeto não declara conformidade WCAG certificada.
+Inicie o servidor de desenvolvimento:
 
-## Fotos e exportação
+```bash
+npm run dev
+```
 
-Escolha Adicionar minha foto e selecione um JPG, PNG ou WebP de até 12 MB. O processamento usa Canvas no navegador, com limite de 1600 px no maior lado; a foto é convertida para JPEG, com fundo branco se houver transparência. O app não envia a foto a um servidor nem a inclui no link. Ela permanece no rascunho local quando houver espaço no LocalStorage. Remova-a em Sem imagem ou Recomeçar. O script externo VLibras continua sendo carregado online.
+A aplicação estará disponível, normalmente, em:
 
-Preencha o destinatário e a mensagem e clique em **Baixar imagem**. O navegador recebe a solicitação de download do PNG diretamente. O layout exportado reproduz conteúdo, paleta e proporções do cartão, com altura calculada conforme a mensagem. Em alguns navegadores móveis, o arquivo pode abrir em vez de ser salvo automaticamente; nesse caso, use o menu do navegador para salvar. **Gerar link** exibe uma URL sublinhada que abre o cartão em outra aba; copie-a pelo menu de contexto do navegador. Fotos pessoais continuam disponíveis apenas na exportação PNG.
+http://localhost:5173/
 
-## Validação e limites conhecidos
+> No Windows, caso o PowerShell bloqueie a execução do npm, utilize `npm.cmd ci` e `npm.cmd run dev`.
 
-- 14 testes automatizados passaram, incluindo lógica, solicitação de download simulada, manifesto e geração do service worker. Os testes da integração de imagens foram removidos junto com o serviço externo.
-- Instalação npm, build Vite completo, execução visual, download real e VLibras não foram verificadas neste ambiente sem conexão. Não foi gerado lockfile. Faça os testes manuais em `GUIA-REACT.md` antes da publicação.
-- Um link com muitos caracteres pode ser truncado por alguns mensageiros; não há encurtador ou persistência no servidor.
+### Comandos disponíveis
 
-## Referências
+| Comando | Descrição |
+| --- | --- |
+| `npm ci` | Instala as dependências conforme o lockfile. |
+| `npm run dev` | Inicia o ambiente de desenvolvimento. |
+| `npm test` | Executa os testes automatizados. |
+| `npm run build` | Gera o build de produção. |
+| `npm run preview` | Executa a versão compilada localmente. |
 
-- [VLibras — integração oficial](https://vlibras.gov.br/doc/widget/installation/webpageintegration.html)
-- [MDN — PWAs instaláveis](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable)
+## 🧪 Testes e qualidade de software
 
-- [React — Learn](https://react.dev/learn)
-- [Vite — Getting Started](https://vite.dev/guide/)
+A versão 2.0 conta com **14 testes automatizados**, aprovados durante o processo de refinamento da aplicação.
+
+As validações abrangem:
+
+- Regras de negócio dos cartões.
+- Validação de dados.
+- Geração de links de compartilhamento.
+- Solicitação simulada de download.
+- Configuração do Web App Manifest.
+- Geração do Service Worker.
+
+Para executar os testes:
+
+```bash
+npm test
+```
+
+Para validar o build:
+
+```bash
+npm run build
+```
+
+O projeto também possui um [guia de desenvolvimento e validação](GUIA-REACT.md), contendo orientações técnicas e testes manuais.
+
+A compatibilidade do download, a instalação do PWA e os recursos de acessibilidade devem ser avaliados em diferentes navegadores e dispositivos.
+
+## 📱 Instalação como PWA
+
+Para testar a versão de produção localmente:
+
+```bash
+npm run build
+npm run preview
+```
+
+Acesse o endereço informado pelo terminal, normalmente:
+
+http://localhost:4173/
+
+Clique no botão **Instalar app**, disponível na interface, ou utilize a opção de instalação oferecida pelo navegador.
+
+O Service Worker permite armazenar os recursos da aplicação em cache, possibilitando o funcionamento de recursos locais sem conexão com a internet após sua ativação.
+
+O VLibras requer conexão com a internet.
+
+## 🚀 CI/CD e deploy
+
+O Cardnuv utiliza **GitHub Actions** para automatizar o processo de testes, compilação e publicação no GitHub Pages.
+
+```mermaid
+flowchart TD
+    A[Push na main] --> B[Instalação das dependências]
+    B --> C[Testes automatizados]
+    C --> D[Build de produção]
+    D --> E[Deploy no GitHub Pages]
+    E --> F[Aplicação publicada]
+```
+
+O workflow está disponível em:
+
+[.github/workflows/deploy.yml](.github/workflows/deploy.yml)
+
+### Ambiente de produção
+
+- **Branch:** `main`
+- **Hospedagem:** GitHub Pages
+- **Automação:** GitHub Actions
+- **Status:** Publicado
+
+**[Acessar Cardnuv](https://mariaedu-dev.github.io/Cardnuv/)**
+
+## 🔒 Privacidade e segurança
+
+O Cardnuv foi desenvolvido com uma arquitetura front-end, sem necessidade de cadastro ou armazenamento de cartões em um servidor.
+
+- Fotos pessoais são processadas localmente no navegador.
+- Nenhuma foto é enviada pelo aplicativo a um servidor.
+- Rascunhos e preferências são armazenados no LocalStorage, quando disponível.
+- Imagens personalizadas são disponibilizadas na exportação PNG, não nos links.
+- A galeria utiliza ilustrações vetoriais locais, sem dependência de serviços externos de imagens.
+
+O compartilhamento por link utiliza dados codificados no fragmento da URL (`#card=...`), sem criptografia ou controle de acesso. Portanto, informações sensíveis não devem ser incluídas nos cartões.
+
+O VLibras utiliza um serviço externo para tradução automática em Libras.
+
+### Limitações conhecidas
+
+- Links extensos podem ser truncados por alguns aplicativos de mensagens.
+- Alguns navegadores móveis podem exigir o salvamento manual do PNG.
+- Fotos pessoais não são incluídas nos links de compartilhamento.
+- O projeto possui recursos de acessibilidade, mas não declara certificação de conformidade com WCAG.
+
+---
+
+## 📚 Evolução do projeto
+
+O desenvolvimento do Cardnuv representa uma evolução incremental, partindo de uma aplicação estática para uma solução componentizada e funcional.
+
+| Característica | V1.0 | V2.0 |
+| --- | :---: | :---: |
+| HTML, CSS e JavaScript | ✅ | ✅ |
+| React e JSX | — | ✅ |
+| Vite | — | ✅ |
+| Envelope interativo | ✅ | ✅ |
+| Confetes | ✅ | ✅ |
+| Editor personalizado | — | ✅ |
+| Galeria de ilustrações | — | ✅ |
+| Upload de fotos | — | ✅ |
+| Exportação PNG | — | ✅ |
+| Compartilhamento por link | — | ✅ |
+| Painel de acessibilidade | — | ✅ |
+| VLibras | — | ✅ |
+| Tema claro e escuro | — | ✅ |
+| PWA e Service Worker | — | ✅ |
+| Testes automatizados | — | ✅ |
+| Pipeline CI/CD | — | ✅ |
+
+### Histórico de versões
+
+| Versão | Descrição | Código-fonte |
+| --- | --- | --- |
+| v1.0.0 | Digital Birthday Card — versão original. | [Visualizar](https://github.com/Mariaedu-dev/Cardnuv/tree/v1.0.0) |
+| v2.0.0 | Cardnuv — reconstrução em React, PWA e acessibilidade. | [Visualizar](https://github.com/Mariaedu-dev/Cardnuv/tree/v2.0.0) |
+
+### Versionamento
+
+O desenvolvimento da segunda versão foi realizado na branch `feature/cardnuv-v2`, posteriormente integrada à `main` por meio de Pull Request e Merge.
+
+As versões foram preservadas utilizando tags Git, mantendo a rastreabilidade e o histórico de evolução do projeto.
+
+## 🗺️ Roadmap
+
+### Implementações concluídas
+
+- [x] Migração para React.
+- [x] Refatoração e componentização.
+- [x] Interface moderna e responsiva.
+- [x] Personalização de cartões.
+- [x] Galeria de ilustrações.
+- [x] Upload de fotos.
+- [x] Exportação em PNG.
+- [x] Compartilhamento por link.
+- [x] Painel de acessibilidade.
+- [x] Integração com VLibras.
+- [x] Progressive Web App.
+- [x] Testes automatizados.
+- [x] Pipeline CI/CD.
+- [x] Deploy no GitHub Pages.
+
+### Melhorias futuras
+
+- [ ] Implementar testes end-to-end com Playwright.
+- [ ] Realizar auditoria de acessibilidade.
+- [ ] Implementar internacionalização (i18n).
+- [ ] Ampliar os testes de compatibilidade em dispositivos reais.
+
+## 🎓 Conhecimentos desenvolvidos
+
+- Desenvolvimento de aplicações web com React.
+- Arquitetura baseada em componentes.
+- Gerenciamento de estados e hooks.
+- Manipulação e processamento de imagens.
+- Desenvolvimento responsivo.
+- Acessibilidade digital.
+- Progressive Web Apps.
+- Testes automatizados.
+- Versionamento com Git e GitHub.
+- Gerenciamento de branches, tags e Pull Requests.
+- Automação de pipelines CI/CD.
+- Deploy de aplicações web.
+
+## 📎 Referências
+
+- [React — Documentação oficial](https://react.dev/learn)
+- [Vite — Documentação oficial](https://vite.dev/guide/)
 - [Vite — Static Deploy](https://vite.dev/guide/static-deploy)
+- [MDN — Progressive Web Apps](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps)
+- [VLibras — Integração oficial](https://vlibras.gov.br/doc/widget/installation/webpageintegration.html)
+- [GitHub Actions — Documentação](https://docs.github.com/en/actions)
 
-## Próximas evoluções
+O conceito original de envelope interativo e confetes foi inspirado em um tutorial do YouTube. As oito ilustrações vetoriais locais foram criadas para a versão 2.0 do projeto.
 
-Testes end-to-end com Playwright, auditoria de acessibilidade, internacionalização e testes de exportação em dispositivos reais. A intenção é manter o projeto como aplicação de aprendizado incremental.
+## 👩‍💻 Autoria
+
+Desenvolvido por **Maria Eduarda**.
+
+[![GitHub](https://img.shields.io/badge/GitHub-Mariaedu--dev-181717?logo=github)](https://github.com/Mariaedu-dev)
+
+---
+
+**Cardnuv — Pequenos gestos, grandes memórias.**
+
+Projeto de aprendizado contínuo em desenvolvimento front-end, acessibilidade, qualidade de software e engenharia de aplicações web.
