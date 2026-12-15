@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { ILLUSTRATIONS, defaultIllustration,imageDetails } from '../src/utils/illustrations.js';
+import { normalizeImage,makeShareUrl,readShareHash,DEFAULT_CARD } from '../src/utils/card.js';
+import { scaledSize } from '../src/utils/photo.js';
+import { wrapText,fitImage } from '../src/utils/exportCard.js';
+test('oito ilustrações locais válidas e padrões por ocasião',async()=>{assert.equal(Object.keys(ILLUSTRATIONS).length,8);for(const item of Object.values(ILLUSTRATIONS)){const svg=await readFile(new URL(`../public/illustrations/${item.id}.svg`,import.meta.url),'utf8');assert.match(svg,/viewBox="0 0 320 300"/);}assert.equal(defaultIllustration('thanks').id,'flowers');assert.equal(imageDetails({kind:'cake'},'/cardnuv/').url,'/cardnuv/illustrations/cake.svg');});
+test('normaliza id e rejeita caminhos arbitrários',()=>{assert.deepEqual(normalizeImage({kind:'illustration',id:'cake'}),{kind:'illustration',id:'cake'});assert.equal(normalizeImage({kind:'illustration',id:'../x'}).kind,'none');});
+const photo={kind:'upload',url:'data:image/jpeg;base64,AAAA',width:800,height:400,title:'Foto'};
+test('foto local tem limites e não aceita SVG ou URLs externas',()=>{assert.deepEqual(normalizeImage(photo),photo);for(const bad of [{url:'data:image/svg+xml;base64,AAAA'},{width:1601},{url:'https://example.com/a.jpg'}])assert.equal(normalizeImage({...photo,...bad}).kind,'none');});
+test('foto não entra em link de compartilhamento',()=>{const card={...DEFAULT_CARD,recipient:'Ana',image:photo};assert.throws(()=>makeShareUrl(card,'https://example.com'));assert.equal(readShareHash('#card='+encodeURIComponent(JSON.stringify({...card,v:1}))).error,true);});
+test('redimensiona fotos sem distorcer ou ampliar',()=>{assert.deepEqual(scaledSize(4000,2000),{width:1600,height:800});assert.deepEqual(scaledSize(300,900),{width:300,height:900});assert.throws(()=>scaledSize(0,9));});
+test('exportação ajusta proporção e quebra textos longos',()=>{assert.deepEqual(fitImage(200,400,820,600),{width:300,height:600});assert.deepEqual(wrapText('abc def\nlongword',s=>s.length,4),['abc','def','long','word']);});
