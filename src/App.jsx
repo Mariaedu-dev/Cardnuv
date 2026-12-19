@@ -139,7 +139,16 @@ export default function App() {
         </main>
         <footer className="site-footer">
             <span><strong>cardnuv.</strong> · Feito para aproximar pessoas.</span>
-            <span>Sem conta · Rascunho local · Código em React</span>
+            <span>
+  © 2026 Cardnuv · Desenvolvido por{" "}
+  <a
+    href="https://github.com/Mariaedu-dev"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Mariaedu-dev
+  </a>
+</span>
         </footer>
 
         {!accessOpen && <button className="floating-access" aria-label="Abrir painel lateral de acessibilidade" onClick={() => setAccessOpen(true)}>
